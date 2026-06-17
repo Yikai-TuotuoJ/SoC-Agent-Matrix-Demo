@@ -1,0 +1,18 @@
+---
+description: Engineering-lead quality gates before final Chinese delivery
+alwaysApply: true
+---
+
+# Quality Gate Contract
+
+Before final delivery, the engineering lead must run these gates:
+- completeness: all five job files and five specialist outputs exist or have blockers
+- dependency: frontend to verification/middle-end, middle-end to DFT/backend, DFT to backend handoffs are consistent
+- run honesty: every run has a manifest and no fake pass/fail claim
+- LSF policy: every `bsub` command uses the required queue and host group
+- artifact ownership: generated files live under the owning agent's root
+- language: internal artifacts are English and final markdown is Chinese
+- stale path: old six-agent demo names are not the intended path
+
+Quality-gate results must be recorded in `workflow/03_workflow_state.json` and summarized in the Chinese final integration trace.
+

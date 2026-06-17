@@ -1,0 +1,43 @@
+{
+  "job_id": "implementation_job_001",
+  "agent": "frontend-engineer",
+  "input_files": [
+    "workflow/00_engineering_directive.md",
+    "workflow/01_lead_analysis.md"
+  ],
+  "task": "Generate implementation artifacts for the assigned role.",
+  "expected_output": "outputs/example_implementation_output.md",
+  "expected_generated_files": [
+    "rtl/example.sv"
+  ],
+  "run_commands": [
+    "mkdir -p runs/logs && bsub -q regression -m regr_hosts -J soc_demo_example -o runs/logs/%J.example.log \"bash -lc 'source scripts/lsf/module_setup.sh frontend && bash rtl/scripts/run_example.sh'\""
+  ],
+  "lsf_queue": "regression",
+  "lsf_host_group": "regr_hosts",
+  "module_setup_role": "frontend",
+  "module_load_commands": [
+    "module load vcs/V-2023.12",
+    "module load verdi/V-2023.12-SP2"
+  ],
+  "tool_requirements": [
+    "bsub if execution is requested",
+    "role-specific EDA tools if execution is requested"
+  ],
+  "required_sections": [
+    "Agent Role",
+    "Inputs Reviewed",
+    "Assumptions",
+    "Main Output",
+    "Risks",
+    "Dependencies",
+    "Questions For Engineering Lead",
+    "Evidence / References"
+  ],
+  "acceptance_criteria": [
+    "Creates all expected_generated_files or records explicit blockers.",
+    "Creates run manifests for submitted or prepared commands.",
+    "Uses the queue and host group required by scripts/lsf/lsf_policy.json.",
+    "Does not claim run success without checking logs or reports."
+  ]
+}

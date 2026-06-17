@@ -1,0 +1,32 @@
+---
+description: Deterministic phase machine for the engineering-lead workflow
+alwaysApply: true
+---
+
+# Workflow State Machine
+
+When the user provides an engineering directive, run the workflow as a fixed state machine. Update `workflow/03_workflow_state.json` as the source of truth for phase, agent status, blockers, run manifests, and quality gates.
+
+Required phase order:
+1. `directive_intake`
+2. `lead_planning`
+3. `frontend_generation`
+4. `verification_and_midend_generation`
+5. `dft_generation`
+6. `backend_generation`
+7. `quality_gate`
+8. `chinese_final_delivery`
+
+Phase gates:
+- `directive_intake`: write or refresh `workflow/00_engineering_directive.md`.
+- `lead_planning`: refresh requirements, WBS, dependency DAG, run strategy, risk register, and five job files.
+- `frontend_generation`: launch `frontend-engineer`; require RTL/design artifacts or explicit blockers.
+- `verification_and_midend_generation`: launch `verification-engineer` and `middle-end-engineer` after frontend handoff is available or blocked.
+- `dft_generation`: launch `dft-engineer` after frontend and middle-end handoff is available or blocked.
+- `backend_generation`: launch `backend-engineer` after middle-end and DFT handoff is available or blocked.
+- `quality_gate`: check completeness, dependency consistency, run-status honesty, language policy, and workbook quality expectations.
+- `chinese_final_delivery`: write `final/product_proposal.md` and `final/integration_trace.md` in Chinese.
+
+No specialist phase may be skipped. If a phase cannot execute fully, the assigned subagent must still write its output markdown, generate all safe scripts/manifests/checklists it can, and record exact blockers for missing upstream artifacts, missing technology libraries, missing licenses, or failed module setup.
+
+Do not treat "tool unavailable" as a final blocker until the role's module setup from `scripts/lsf/module_setup.sh` has been considered. Do not silently fill missing specialist artifacts with lead guesses.

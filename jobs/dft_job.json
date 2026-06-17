@@ -1,0 +1,58 @@
+{
+  "job_id": "dft_engineer_001",
+  "agent": "dft-engineer",
+  "input_files": [
+    "workflow/00_engineering_directive.md",
+    "workflow/01_lead_analysis.md",
+    "outputs/frontend_engineer.md",
+    "outputs/middle_end_engineer.md"
+  ],
+  "task": "Generate DFT artifacts: DFT strategy, scan/test-mode wrapper, MBIST/JTAG/BSCAN notes, ATPG scripts, test-mode constraints, coverage manifest, and ATE handoff notes.",
+  "expected_output": "outputs/dft_engineer.md",
+  "expected_generated_files": [
+    "dft/strategy/dft_strategy.md",
+    "dft/aon_wdog_rstmon_dft_wrapper.sv",
+    "dft/constraints/test_mode.sdc",
+    "dft/scripts/run_scan_check.sh",
+    "dft/scripts/run_atpg.sh",
+    "dft/ate/ate_handoff.md",
+    "runs/dft_manifest.json"
+  ],
+  "run_commands": [
+    "mkdir -p runs/logs && bsub -q high -m high_hosts -J soc_demo_dft -o runs/logs/%J.dft.log \"bash -lc 'source scripts/lsf/module_setup.sh dft && bash dft/scripts/run_scan_check.sh'\""
+  ],
+  "lsf_queue": "high",
+  "lsf_host_group": "high_hosts",
+  "module_setup_role": "dft",
+  "module_load_commands": [
+    "module load coretools/V-2024.06",
+    "module load syn/V-2023.12-SP5",
+    "module load spyglass/V-2023.12-SP2",
+    "module load verdi/V-2023.12-SP2"
+  ],
+  "tool_requirements": [
+    "bsub",
+    "module load coretools/V-2024.06",
+    "module load syn/V-2023.12-SP5",
+    "module load spyglass/V-2023.12-SP2",
+    "module load verdi/V-2023.12-SP2",
+    "Synopsys DFT-related tools available through coretools/syn",
+    "SpyGlass for structural DFT readiness checks",
+    "DFT/ATPG licenses if execution is requested"
+  ],
+  "required_sections": [
+    "Agent Role",
+    "Inputs Reviewed",
+    "Assumptions",
+    "Main Output",
+    "Risks",
+    "Dependencies",
+    "Questions For Engineering Lead",
+    "Evidence / References"
+  ],
+  "acceptance_criteria": [
+    "Generates DFT strategy, wrapper/check scripts, constraints, ATE handoff, and manifest or records blockers.",
+    "Addresses scan coverage, ATPG coverage, test power, and test-time concerns.",
+    "Does not claim DFT signoff without checked reports."
+  ]
+}

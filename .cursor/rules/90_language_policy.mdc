@@ -1,0 +1,22 @@
+---
+description: Language policy for internal artifacts and final deliverables
+globs: AGENTS.md, README.md, .cursor/**, jobs/**, workflow/**, outputs/**, rtl/**, dv/**, midend/**, dft/**, backend/**, scripts/**, runs/**, final/**
+alwaysApply: true
+---
+
+# Language Policy
+
+Internal demo control artifacts stay English:
+- root instructions
+- Cursor rules, agents, skills, and hooks
+- workflow files
+- job files
+- specialist outputs
+- generated RTL/DV/middle-end/DFT/backend scripts and manifests
+
+Final user-facing delivery artifacts under `final/` must be Chinese:
+- `final/product_proposal.md`
+- `final/integration_trace.md`
+
+If a final document references an English artifact path or tool command, keep the path or command literal and explain it in Chinese.
+

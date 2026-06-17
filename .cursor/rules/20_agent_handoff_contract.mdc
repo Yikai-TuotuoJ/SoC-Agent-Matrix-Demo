@@ -1,0 +1,26 @@
+---
+description: Deterministic subagent handoff and completion rules
+globs: .cursor/agents/**, jobs/**, outputs/**, rtl/**, dv/**, midend/**, dft/**, backend/**
+alwaysApply: true
+---
+
+# Agent Handoff Contract
+
+Each specialist must read its assigned job file, then read all listed `input_files`, then generate every path in `expected_generated_files` or record a blocker in both the output markdown and run manifest.
+
+Ownership:
+- `frontend-engineer`: `rtl/**`, frontend output, frontend run manifest.
+- `verification-engineer`: `dv/**`, verification output, regression run manifest.
+- `middle-end-engineer`: `midend/**`, middle-end output, synthesis/lint/CDC/LEC manifest.
+- `dft-engineer`: `dft/**`, DFT output, scan/ATPG manifest.
+- `backend-engineer`: `backend/**`, backend output, physical implementation/signoff manifest.
+
+Completion condition for each specialist:
+- expected markdown output exists with required headings
+- expected generated files exist, or missing files are explicitly listed as blockers
+- run commands are prepared or submitted according to the LSF contract
+- no pass/fail status is claimed without evidence
+
+A blocked EDA run is not a skipped job. Even when the EDA run is blocked, the specialist still owns scripts, manifests, checklists, constraints, and handoff notes that can be generated without the missing tool/library/netlist.
+
+The engineering lead must inspect specialist outputs before final integration and must record dependency conflicts in `workflow/04_decision_log.md`, `workflow/05_adaptation_log.md`, and `final/integration_trace.md`.

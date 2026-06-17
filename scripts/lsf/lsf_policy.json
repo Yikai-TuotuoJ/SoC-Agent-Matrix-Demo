@@ -1,0 +1,84 @@
+{
+  "version": 1,
+  "default_policy": {
+    "frontend-engineer": {
+      "queue": "regression",
+      "host_group": "regr_hosts",
+      "command_must_include": "bsub -q regression -m regr_hosts",
+      "module_setup_role": "frontend",
+      "module_load_commands": [
+        "module load vcs/V-2023.12",
+        "module load verdi/V-2023.12-SP2"
+      ]
+    },
+    "verification-engineer": {
+      "queue": "regression",
+      "host_group": "regr_hosts",
+      "command_must_include": "bsub -q regression -m regr_hosts",
+      "module_setup_role": "verification",
+      "module_load_commands": [
+        "module load vcs/V-2023.12",
+        "module load verdi/V-2023.12-SP2"
+      ]
+    },
+    "middle-end-engineer": {
+      "queue": "high",
+      "host_group": "high_hosts",
+      "command_must_include": "bsub -q high -m high_hosts",
+      "module_setup_role": "middle_end",
+      "module_load_commands": [
+        "module load spyglass/V-2023.12-SP2",
+        "module load syn/V-2023.12-SP5",
+        "module load fm/V-2023.12-SP5",
+        "module load verdi/V-2023.12-SP2"
+      ]
+    },
+    "dft-engineer": {
+      "queue": "high",
+      "host_group": "high_hosts",
+      "command_must_include": "bsub -q high -m high_hosts",
+      "module_setup_role": "dft",
+      "module_load_commands": [
+        "module load coretools/V-2024.06",
+        "module load syn/V-2023.12-SP5",
+        "module load spyglass/V-2023.12-SP2",
+        "module load verdi/V-2023.12-SP2"
+      ]
+    },
+    "backend-engineer": {
+      "queue": "high",
+      "host_group": "high_hosts",
+      "command_must_include": "bsub -q high -m high_hosts",
+      "module_setup_role": "backend",
+      "module_load_commands": [
+        "module load icc2/W-2024.09-SP3",
+        "module load prime/W-2024.09-SP5",
+        "module load calibre/2024.1",
+        "module load verdi/V-2023.12-SP2"
+      ]
+    }
+  },
+  "optional_legacy_policy": {
+    "queue": "centos7",
+    "host_group": "centos7_hosts",
+    "command_must_include": "bsub -q centos7 -m centos7_hosts",
+    "module_setup_role": "legacy",
+    "module_load_commands": [
+      "module load gcc/11.2.0",
+      "module load perl/5.26.3"
+    ]
+  },
+  "forbidden_default_queues": [
+    "ai"
+  ],
+  "required_log_directory": "runs/logs",
+  "required_pre_submission_command": "mkdir -p runs/logs",
+  "allowed_statuses": [
+    "prepared",
+    "submitted",
+    "passed",
+    "failed",
+    "blocked",
+    "not_submitted"
+  ]
+}

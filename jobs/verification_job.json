@@ -1,0 +1,55 @@
+{
+  "job_id": "verification_engineer_001",
+  "agent": "verification-engineer",
+  "input_files": [
+    "workflow/00_engineering_directive.md",
+    "workflow/01_lead_analysis.md",
+    "outputs/frontend_engineer.md"
+  ],
+  "task": "Generate verification artifacts: verification plan, UVM/testbench scaffold, directed smoke tests, assertion and coverage plan, regression scripts, bug/coverage templates, and run manifests.",
+  "expected_output": "outputs/verification_engineer.md",
+  "expected_generated_files": [
+    "dv/plan/verification_plan.md",
+    "dv/tb/tb_aon_wdog_rstmon.sv",
+    "dv/tests/wdog_smoke_test.sv",
+    "dv/assertions/aon_wdog_rstmon_sva.sv",
+    "dv/coverage/coverage_plan.md",
+    "dv/filelist.f",
+    "dv/scripts/run_smoke.sh",
+    "dv/scripts/run_regression.sh",
+    "runs/verification_regression_manifest.json"
+  ],
+  "run_commands": [
+    "mkdir -p runs/logs && bsub -q regression -m regr_hosts -J soc_demo_regression -o runs/logs/%J.regression.log \"bash -lc 'source scripts/lsf/module_setup.sh verification && bash dv/scripts/run_regression.sh'\""
+  ],
+  "lsf_queue": "regression",
+  "lsf_host_group": "regr_hosts",
+  "module_setup_role": "verification",
+  "module_load_commands": [
+    "module load vcs/V-2023.12",
+    "module load verdi/V-2023.12-SP2"
+  ],
+  "tool_requirements": [
+    "bsub",
+    "module load vcs/V-2023.12",
+    "module load verdi/V-2023.12-SP2",
+    "SystemVerilog simulator VCS",
+    "Coverage tool if coverage execution is requested",
+    "Simulator license if required"
+  ],
+  "required_sections": [
+    "Agent Role",
+    "Inputs Reviewed",
+    "Assumptions",
+    "Main Output",
+    "Risks",
+    "Dependencies",
+    "Questions For Engineering Lead",
+    "Evidence / References"
+  ],
+  "acceptance_criteria": [
+    "Generates verification plan, testbench scaffold, tests, assertions, coverage plan, scripts, and manifest or records blockers.",
+    "Maps requirements to tests and coverage goals.",
+    "Does not claim regression success without logs or reports."
+  ]
+}

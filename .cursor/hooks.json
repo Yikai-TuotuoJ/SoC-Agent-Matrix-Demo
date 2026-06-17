@@ -1,0 +1,42 @@
+{
+  "version": 1,
+  "hooks": {
+    "afterFileEdit": [
+      {
+        "command": "node .cursor/hooks/validate_artifact.js",
+        "timeout": 10
+      },
+      {
+        "command": "node .cursor/hooks/validate_run_manifest.js",
+        "timeout": 10
+      },
+      {
+        "command": "node .cursor/hooks/validate_workflow_state.js",
+        "timeout": 10
+      }
+    ],
+    "subagentStart": [
+      {
+        "command": "node .cursor/hooks/audit_agent_event.js start",
+        "timeout": 10
+      }
+    ],
+    "subagentStop": [
+      {
+        "command": "node .cursor/hooks/audit_agent_event.js stop",
+        "timeout": 10
+      },
+      {
+        "command": "node .cursor/hooks/validate_subagent_completion.js",
+        "timeout": 10
+      }
+    ],
+    "stop": [
+      {
+        "type": "prompt",
+        "prompt": "If this SoC workflow demo changed workflow, jobs, outputs, generated artifacts, run manifests, or final files, verify the deterministic phase machine, LSF run honesty, and Chinese final integration trace. Return ok=false only if a required final trace/update is clearly missing.",
+        "timeout": 10
+      }
+    ]
+  }
+}

@@ -1,0 +1,60 @@
+{
+  "job_id": "middle_end_engineer_001",
+  "agent": "middle-end-engineer",
+  "input_files": [
+    "workflow/00_engineering_directive.md",
+    "workflow/01_lead_analysis.md",
+    "outputs/frontend_engineer.md",
+    "outputs/verification_engineer.md"
+  ],
+  "task": "Generate middle-end artifacts: lint/CDC/RDC setup, synthesis scripts, SDC constraints, LEC setup, timing/PPA report templates, gate-netlist placeholder or blocker manifest, and DFT integration handoff.",
+  "expected_output": "outputs/middle_end_engineer.md",
+  "expected_generated_files": [
+    "midend/filelist.f",
+    "midend/constraints/aon_wdog_rstmon.sdc",
+    "midend/scripts/run_lint.sh",
+    "midend/scripts/run_cdc.sh",
+    "midend/scripts/run_synth.sh",
+    "midend/scripts/run_lec.sh",
+    "midend/reports/report_templates.md",
+    "runs/middle_end_manifest.json"
+  ],
+  "run_commands": [
+    "mkdir -p runs/logs && bsub -q high -m high_hosts -J soc_demo_midend -o runs/logs/%J.midend.log \"bash -lc 'source scripts/lsf/module_setup.sh middle_end && bash midend/scripts/run_synth.sh'\""
+  ],
+  "lsf_queue": "high",
+  "lsf_host_group": "high_hosts",
+  "module_setup_role": "middle_end",
+  "module_load_commands": [
+    "module load spyglass/V-2023.12-SP2",
+    "module load syn/V-2023.12-SP5",
+    "module load fm/V-2023.12-SP5",
+    "module load verdi/V-2023.12-SP2"
+  ],
+  "tool_requirements": [
+    "bsub",
+    "module load spyglass/V-2023.12-SP2",
+    "module load syn/V-2023.12-SP5",
+    "module load fm/V-2023.12-SP5",
+    "module load verdi/V-2023.12-SP2",
+    "SpyGlass for lint/CDC/RDC",
+    "Synopsys Design Compiler via syn for synthesis",
+    "Formality via fm for LEC",
+    "Technology libraries and licenses if execution is requested"
+  ],
+  "required_sections": [
+    "Agent Role",
+    "Inputs Reviewed",
+    "Assumptions",
+    "Main Output",
+    "Risks",
+    "Dependencies",
+    "Questions For Engineering Lead",
+    "Evidence / References"
+  ],
+  "acceptance_criteria": [
+    "Generates middle-end scripts, constraints, report templates, and manifest or records blockers.",
+    "Documents lint/CDC/RDC/synthesis/LEC assumptions.",
+    "Provides handoff expectations for DFT and backend."
+  ]
+}

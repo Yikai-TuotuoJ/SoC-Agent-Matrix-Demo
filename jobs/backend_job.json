@@ -1,0 +1,60 @@
+{
+  "job_id": "backend_engineer_001",
+  "agent": "backend-engineer",
+  "input_files": [
+    "workflow/00_engineering_directive.md",
+    "workflow/01_lead_analysis.md",
+    "outputs/middle_end_engineer.md",
+    "outputs/dft_engineer.md"
+  ],
+  "task": "Generate backend physical implementation artifacts: floorplan, power grid, placement/CTS/routing setup, STA, DRC/LVS/ERC/ANT, IR/EM, ECO hooks, signoff checklist, and run manifests.",
+  "expected_output": "outputs/backend_engineer.md",
+  "expected_generated_files": [
+    "backend/floorplan/floorplan_plan.md",
+    "backend/scripts/run_place_route.sh",
+    "backend/scripts/run_sta.sh",
+    "backend/scripts/run_physical_verification.sh",
+    "backend/scripts/run_power_ir.sh",
+    "backend/signoff/signoff_checklist.md",
+    "backend/eco/eco_flow.md",
+    "runs/backend_manifest.json"
+  ],
+  "run_commands": [
+    "mkdir -p runs/logs && bsub -q high -m high_hosts -J soc_demo_backend -o runs/logs/%J.backend.log \"bash -lc 'source scripts/lsf/module_setup.sh backend && bash backend/scripts/run_place_route.sh'\""
+  ],
+  "lsf_queue": "high",
+  "lsf_host_group": "high_hosts",
+  "module_setup_role": "backend",
+  "module_load_commands": [
+    "module load icc2/W-2024.09-SP3",
+    "module load prime/W-2024.09-SP5",
+    "module load calibre/2024.1",
+    "module load verdi/V-2023.12-SP2"
+  ],
+  "tool_requirements": [
+    "bsub",
+    "module load icc2/W-2024.09-SP3",
+    "module load prime/W-2024.09-SP5",
+    "module load calibre/2024.1",
+    "module load verdi/V-2023.12-SP2",
+    "ICC2 for P&R",
+    "PrimeTime for STA",
+    "Calibre for physical verification",
+    "Physical libraries, tech files, and licenses if execution is requested"
+  ],
+  "required_sections": [
+    "Agent Role",
+    "Inputs Reviewed",
+    "Assumptions",
+    "Main Output",
+    "Risks",
+    "Dependencies",
+    "Questions For Engineering Lead",
+    "Evidence / References"
+  ],
+  "acceptance_criteria": [
+    "Generates backend scripts, signoff checklist, ECO flow, and manifest or records blockers.",
+    "Covers floorplan, power, CTS, STA, DRC/LVS/ERC/ANT, IR/EM, and ECO assumptions.",
+    "Does not claim physical signoff without checked reports."
+  ]
+}

@@ -1,0 +1,35 @@
+---
+description: LSF queue, host-group, run-manifest, and pass/fail honesty contract
+globs: jobs/**, scripts/lsf/**, runs/**, rtl/scripts/**, dv/scripts/**, midend/scripts/**, dft/scripts/**, backend/scripts/**
+alwaysApply: true
+---
+
+# LSF Run Contract
+
+Use `bsub` only when it is available and the required EDA tool setup is known. If `bsub`, licenses, tools, libraries, or setup scripts are missing, prepare scripts/manifests and mark the run `blocked` or `not_submitted`.
+
+Before claiming an EDA tool is unavailable, use the role-specific setup in `scripts/lsf/module_setup.sh` or record why that setup cannot be sourced.
+
+Required queue and host-group mapping:
+- frontend smoke: `bsub -q regression -m regr_hosts`
+- verification regression: `bsub -q regression -m regr_hosts`
+- middle-end synthesis/QoR: `bsub -q high -m high_hosts`
+- DFT checks: `bsub -q high -m high_hosts`
+- backend implementation/signoff: `bsub -q high -m high_hosts`
+- optional 32-bit legacy flow: `bsub -q centos7 -m centos7_hosts`
+
+Do not use the `ai` queue for EDA jobs unless the user explicitly asks.
+
+Every generated submission script must create `runs/logs/` before submission or record why submission was not attempted.
+
+Every submitted EDA command must run through `bash -lc 'source scripts/lsf/module_setup.sh <role> && ...'` or an equivalent command that loads the same modules listed in `scripts/lsf/lsf_policy.json`.
+
+Run manifests may use only these statuses:
+- `prepared`
+- `submitted`
+- `passed`
+- `failed`
+- `blocked`
+- `not_submitted`
+
+Never claim `passed` or `failed` without checked logs or reports. Never invent LSF job IDs.

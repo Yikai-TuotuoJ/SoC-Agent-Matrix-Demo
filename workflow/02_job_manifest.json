@@ -1,0 +1,35 @@
+{
+  "workflow_id": "chip_design_agent_platform_demo_001",
+  "source_model": "芯片设计Agent平台职责详表.xlsx",
+  "status": "harness_ready_for_workbook_based_run",
+  "directive_artifact": "workflow/00_engineering_directive.md",
+  "lead_analysis_artifact": "workflow/01_lead_analysis.md",
+  "jobs": [
+    "jobs/frontend_job.json",
+    "jobs/verification_job.json",
+    "jobs/middle_end_job.json",
+    "jobs/dft_job.json",
+    "jobs/backend_job.json"
+  ],
+  "outputs": [
+    "outputs/frontend_engineer.md",
+    "outputs/verification_engineer.md",
+    "outputs/middle_end_engineer.md",
+    "outputs/dft_engineer.md",
+    "outputs/backend_engineer.md"
+  ],
+  "artifact_roots": [
+    "rtl/",
+    "dv/",
+    "midend/",
+    "dft/",
+    "backend/",
+    "scripts/lsf/",
+    "runs/"
+  ],
+  "final_artifacts_chinese": [
+    "final/product_proposal.md",
+    "final/integration_trace.md"
+  ],
+  "note": "Final artifacts are Chinese. Internal artifacts remain English."
+}

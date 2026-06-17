@@ -1,0 +1,52 @@
+{
+  "job_id": "frontend_engineer_001",
+  "agent": "frontend-engineer",
+  "input_files": [
+    "workflow/00_engineering_directive.md",
+    "workflow/01_lead_analysis.md"
+  ],
+  "task": "Generate frontend design artifacts: requirement understanding, module architecture, interface definitions, synthesizable RTL, low-power notes, local simulation script, and design handoff documentation.",
+  "expected_output": "outputs/frontend_engineer.md",
+  "expected_generated_files": [
+    "rtl/aon_wdog_rstmon_pkg.sv",
+    "rtl/aon_wdog_rstmon_regs_pkg.sv",
+    "rtl/aon_wdog_rstmon.sv",
+    "rtl/docs/frontend_architecture.md",
+    "rtl/docs/interface_spec.md",
+    "rtl/constraints/frontend_base.sdc",
+    "rtl/scripts/run_module_smoke.sh",
+    "runs/frontend_module_manifest.json"
+  ],
+  "run_commands": [
+    "mkdir -p runs/logs && bsub -q regression -m regr_hosts -J soc_demo_frontend_smoke -o runs/logs/%J.frontend_smoke.log \"bash -lc 'source scripts/lsf/module_setup.sh frontend && bash rtl/scripts/run_module_smoke.sh'\""
+  ],
+  "lsf_queue": "regression",
+  "lsf_host_group": "regr_hosts",
+  "module_setup_role": "frontend",
+  "module_load_commands": [
+    "module load vcs/V-2023.12",
+    "module load verdi/V-2023.12-SP2"
+  ],
+  "tool_requirements": [
+    "bsub if execution is requested",
+    "module load vcs/V-2023.12",
+    "module load verdi/V-2023.12-SP2",
+    "SystemVerilog simulator VCS",
+    "Simulator license if required"
+  ],
+  "required_sections": [
+    "Agent Role",
+    "Inputs Reviewed",
+    "Assumptions",
+    "Main Output",
+    "Risks",
+    "Dependencies",
+    "Questions For Engineering Lead",
+    "Evidence / References"
+  ],
+  "acceptance_criteria": [
+    "Generates all expected frontend files or records explicit blockers.",
+    "Documents architecture, interface, reset/clock, low-power, and testability assumptions.",
+    "Creates a run manifest for module-level smoke simulation."
+  ]
+}

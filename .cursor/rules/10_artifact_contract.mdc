@@ -1,0 +1,39 @@
+---
+description: Shared file handoff schema for jobs, outputs, workflow state, runs, and final delivery
+globs: jobs/**, outputs/**, workflow/**, runs/**, final/**
+alwaysApply: true
+---
+
+# Artifact Contract
+
+Agents communicate through repository files, not only through chat.
+
+Every job file must include:
+- `job_id`
+- `agent`
+- `input_files`
+- `task`
+- `expected_output`
+- `expected_generated_files`
+- `run_commands`
+- `lsf_queue`
+- `lsf_host_group`
+- `module_setup_role`
+- `module_load_commands`
+- `tool_requirements`
+- `required_sections`
+- `acceptance_criteria`
+
+Every intermediate output under `outputs/` must include these English headings:
+- `## Agent Role`
+- `## Inputs Reviewed`
+- `## Assumptions`
+- `## Main Output`
+- `## Risks`
+- `## Dependencies`
+- `## Questions For Engineering Lead`
+- `## Evidence / References`
+
+Run manifests under `runs/` must record command, queue, host group, working directory, expected logs/reports, status, LSF job ID when available, and blocker reason when applicable.
+
+Final markdown under `final/` must be Chinese and must cite generated artifacts, run IDs or blockers, lead decisions, residual risks, and follow-up work.

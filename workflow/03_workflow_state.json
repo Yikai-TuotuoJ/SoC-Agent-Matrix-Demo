@@ -1,0 +1,100 @@
+{
+  "status": "harness_ready",
+  "current_phase": "directive_intake",
+  "phase_order": [
+    "directive_intake",
+    "lead_planning",
+    "frontend_generation",
+    "verification_and_midend_generation",
+    "dft_generation",
+    "backend_generation",
+    "quality_gate",
+    "chinese_final_delivery"
+  ],
+  "phase_gates": {
+    "directive_intake": "Capture the engineering directive in workflow/00_engineering_directive.md.",
+    "lead_planning": "Refresh requirements, WBS, dependency DAG, jobs, LSF strategy, risks, and quality gates.",
+    "frontend_generation": "Run frontend-engineer and require RTL/design artifacts or blockers.",
+    "verification_and_midend_generation": "Run verification-engineer and middle-end-engineer after frontend handoff is available or blocked.",
+    "dft_generation": "Run dft-engineer after frontend and middle-end handoff is available or blocked.",
+    "backend_generation": "Run backend-engineer after middle-end and DFT handoff is available or blocked.",
+    "quality_gate": "Check completeness, dependency consistency, run honesty, LSF policy, ownership, language, and stale names.",
+    "chinese_final_delivery": "Write final/product_proposal.md and final/integration_trace.md in Chinese."
+  },
+  "phase_dependencies": {
+    "directive_intake": [],
+    "lead_planning": [
+      "directive_intake"
+    ],
+    "frontend_generation": [
+      "lead_planning"
+    ],
+    "verification_and_midend_generation": [
+      "frontend_generation"
+    ],
+    "dft_generation": [
+      "frontend_generation",
+      "verification_and_midend_generation"
+    ],
+    "backend_generation": [
+      "verification_and_midend_generation",
+      "dft_generation"
+    ],
+    "quality_gate": [
+      "frontend_generation",
+      "verification_and_midend_generation",
+      "dft_generation",
+      "backend_generation"
+    ],
+    "chinese_final_delivery": [
+      "quality_gate"
+    ]
+  },
+  "active_role_model": [
+    "engineering_lead",
+    "frontend-engineer",
+    "verification-engineer",
+    "middle-end-engineer",
+    "dft-engineer",
+    "backend-engineer"
+  ],
+  "agent_status": {
+    "frontend-engineer": "pending",
+    "verification-engineer": "pending",
+    "middle-end-engineer": "pending",
+    "dft-engineer": "pending",
+    "backend-engineer": "pending"
+  },
+  "completed_jobs": [],
+  "blocked_jobs": [],
+  "generated_artifacts": [],
+  "run_manifests": [],
+  "quality_gates": {
+    "completeness": "pending",
+    "dependency_handoff": "pending",
+    "run_status_honesty": "pending",
+    "lsf_policy": "pending",
+    "artifact_ownership": "pending",
+    "language_policy": "pending",
+    "stale_agent_names": "pending"
+  },
+  "open_questions": [
+    "Which concrete EDA tools and module setup scripts are available in the target environment?",
+    "Which technology libraries and physical views should middle-end/backend use?",
+    "Should the demo target commercial EDA tools, open-source fallback scripts, or both?"
+  ],
+  "blockers": [],
+  "conflicts": [],
+  "follow_up_jobs": [],
+  "artifact_roots": [
+    "rtl/",
+    "dv/",
+    "midend/",
+    "dft/",
+    "backend/",
+    "scripts/lsf/",
+    "runs/"
+  ],
+  "final_language": "Chinese",
+  "internal_language": "English"
+}
